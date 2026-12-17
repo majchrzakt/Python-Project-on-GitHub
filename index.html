@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting Student Projects on GitHub: A Step-by-Step Guide</title>
+<meta name="description" content="A student-facing guide to posting a Python project on GitHub, making it live with PyScript or Codespaces, and writing a good README.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #1f2328;
+    --muted: #59636e;
+    --line: #e3e0d8;
+    --accent: #1a7f37;
+    --accent-ink: #116329;
+    --accent-soft: #eaf5ec;
+    --code-bg: #f4f2ec;
+    --warn-bg: #fff8e6;
+    --warn-line: #e8c66a;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --surface: #1b1f23;
+      --ink: #e6e8eb;
+      --muted: #9aa4ae;
+      --line: #2e353c;
+      --accent: #3fb950;
+      --accent-ink: #56d364;
+      --accent-soft: #1b2b20;
+      --code-bg: #0f1215;
+      --warn-bg: #2a2416;
+      --warn-line: #7a6326;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent-ink); text-underline-offset: 2px; }
+  header.hero {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .hero-inner, main, footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .hero-inner { padding-top: 56px; padding-bottom: 40px; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent-ink); font-weight: 600; margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0; max-width: 680px; }
+  nav.toc {
+    margin: 32px 0 0; padding: 18px 22px; border: 1px solid var(--line);
+    border-radius: var(--radius); background: var(--bg);
+  }
+  nav.toc strong { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc li { break-inside: avoid; margin: 2px 0; }
+  @media (max-width: 600px) { nav.toc ol { columns: 1; } }
+  main { padding-top: 24px; padding-bottom: 64px; }
+  section { padding-top: 32px; }
+  h2 {
+    font-size: 26px; margin: 0 0 12px; padding-top: 8px;
+    border-top: 1px solid var(--line); padding-top: 28px;
+  }
+  section:first-child h2 { border-top: 0; padding-top: 8px; }
+  h3 { font-size: 20px; margin: 28px 0 8px; }
+  h4 { font-size: 16px; margin: 20px 0 6px; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; vertical-align: middle;
+    padding: 2px 8px; border-radius: 999px; margin-left: 8px;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .tag.optional { background: var(--code-bg); color: var(--muted); }
+  ol, ul { padding-left: 24px; }
+  li { margin: 4px 0; }
+  .note {
+    border-left: 4px solid var(--warn-line); background: var(--warn-bg);
+    padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0;
+  }
+  .tip {
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px;
+  }
+  .code {
+    position: relative; margin: 12px 0 18px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--code-bg);
+  }
+  .code .label {
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--muted); padding: 10px 14px 0;
+  }
+  .code pre {
+    margin: 0; padding: 12px 14px 14px; overflow-x: auto;
+    font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .code pre code { background: none; padding: 0; font-size: inherit; }
+  .copy {
+    position: absolute; top: 8px; right: 8px;
+    font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 6px 10px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .copy:hover { border-color: var(--accent); }
+  details {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); margin: 10px 0;
+  }
+  details > summary {
+    cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::before {
+    content: "›"; font-size: 20px; line-height: 1; color: var(--accent);
+    transition: transform .15s ease; display: inline-block; width: 12px;
+  }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > .body { padding: 0 20px 16px; border-top: 1px solid var(--line); }
+  .video {
+    position: relative; aspect-ratio: 16 / 9; margin: 14px 0;
+    border-radius: var(--radius); overflow: hidden; background: #000;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video { display: block; max-width: 560px; }
+  .video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .15s; }
+  .video:hover img { opacity: .85; }
+  .video .play {
+    position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px;
+    background: #e00; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  }
+  .video .play::after {
+    content: ""; position: absolute; left: 27px; top: 14px;
+    border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent #fff;
+  }
+  .watch { margin: -6px 0 14px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 12px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; padding: 0; list-style: none; }
+  .goals li {
+    margin: 0; padding: 14px 16px; border: 1px solid var(--line);
+    border-radius: var(--radius); background: var(--surface);
+  }
+  .goals b { display: block; color: var(--accent-ink); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 48px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">For instructors &amp; students</p>
+    <h1>Getting Your Project on GitHub</h1>
+    <p class="lede">A step-by-step guide for students: post a Python project on GitHub, make it live so classmates can try it in a browser, and write a README that reviewers (and employers) will actually read.</p>
+
+    <nav class="toc" aria-label="Contents">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#why">Why GitHub</a></li>
+        <li><a href="#private">Private repo option</a></li>
+        <li><a href="#account">GitHub account</a></li>
+        <li><a href="#connect">Connect your project</a></li>
+        <li><a href="#live">Make it live</a></li>
+        <li><a href="#about">Edit the About section</a></li>
+        <li><a href="#pin">Pin your repo</a></li>
+        <li><a href="#readme">Write your README</a></li>
+        <li><a href="#enhancements">Optional enhancements</a></li>
+        <li><a href="#trouble">If you get stuck</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="why">
+  <h2>Why GitHub</h2>
+  <p>Using GitHub is a skill employers want, and they'll look at your history, so the sooner you start posting work there, the better. This activity has three goals:</p>
+  <ul class="goals">
+    <li><b>1</b>Show you can post your work on GitHub</li>
+    <li><b>2</b>Give your classmates and instructor access to your code so they can review it</li>
+    <li><b>3</b>Start (or add to) your portfolio</li>
+  </ul>
+  <div class="tip">
+    <strong>Your code doesn't have to be done yet.</strong> It could be a single <code>print</code> statement for now. The point is an initial post: connect your current code to a GitHub repo, then update your code and push the changes. That way you know how to get work onto GitHub and keep it updated well before the final version is due. And if there are features you'd still like to add after the class ends, keep refining it!
+  </div>
+</section>
+
+<section id="private">
+  <h2>Private repo option <span class="tag optional">If needed</span></h2>
+  <p>If you're <em>not</em> comfortable keeping your repo public until about a week after the term ends, follow these instructions instead.</p>
+  <details>
+    <summary>Keep Repo Private instructions</summary>
+    <div class="body">
+      <p>Add your instructor as a collaborator so they can check that your repo is set up as described in the rest of this guide.</p>
+      <ol>
+        <li>Go to your repo on GitHub.</li>
+        <li>Click <b>Settings</b> (top).</li>
+        <li>Click <b>Collaborators</b> (left pane).</li>
+        <li>Click <b>Add people</b>.</li>
+        <li>Type your instructor's GitHub username in the text field.</li>
+        <li>Select their username when it appears, and click <b>Add to repository</b>.</li>
+        <li>Confirm. Your instructor will get an email invitation to join your repo. (You can remove them as a collaborator a week after the class ends.)</li>
+      </ol>
+      <p>When you submit your repo link, mark it as private. The link will only work for your instructor, so also upload a zip file of your project for your classmates to review. To get the zip from GitHub:</p>
+      <ol>
+        <li>Go to your repo on GitHub.</li>
+        <li>Click the green <b>&lt; &gt; Code</b> button (top).</li>
+        <li>Choose <b>Download ZIP</b>.</li>
+      </ol>
+      <p>If you update your code before reviews are done, upload the zip file again.</p>
+    </div>
+  </details>
+</section>
+
+<section id="account">
+  <h2>GitHub account</h2>
+  <p>If you don't already have one, go to <a href="https://github.com/">GitHub</a>, click <b>Sign up</b>, and follow the prompts to get a free account.</p>
+</section>
+
+<section id="connect">
+  <h2>Connect your project to GitHub</h2>
+  <p>Follow <strong>one</strong> set of directions below, whichever matches how you write your code.</p>
+
+  <details>
+    <summary>Browser upload</summary>
+    <div class="body">
+      <h4>Create a new GitHub repo</h4>
+      <ol>
+        <li>Click the <b>+</b> icon in the top right and choose <b>New repository</b>.</li>
+        <li>Set a <b>Repository name</b> (e.g. <code>Mad-Lib-Game</code> or <code>To-Do-List</code>).</li>
+        <li>Set it to <b>Public</b>.</li>
+        <li>Check <b>Add README</b> (see <a href="#readme">below</a> for what to put in it).</li>
+        <li>Click <b>Create repository</b>.</li>
+      </ol>
+      <h4>Upload files to the repo</h4>
+      <ol>
+        <li>Open your repository on GitHub.</li>
+        <li>Click <b>Add file → Upload files</b>.</li>
+        <li>Drag and drop all your <code>.py</code> files into the window.</li>
+        <li>Scroll down and click <b>Commit changes</b>.</li>
+      </ol>
+      <p>This video shows how to make a new repo, upload files to it, and commit changes.</p>
+      <a class="video" href="https://www.youtube.com/watch?v=tlu5e0TxSzo" target="_blank" rel="noopener" aria-label="Watch video: Create a repo and upload files"><img src="https://img.youtube.com/vi/tlu5e0TxSzo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <p class="watch"><a href="https://www.youtube.com/watch?v=tlu5e0TxSzo" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>VS Code</summary>
+    <div class="body">
+      <ol>
+        <li>Put your code in its own folder, then open that folder in VS Code so it's the only folder you see on the left.</li>
+        <li>Click the <b>Source Control</b> icon in the left sidebar (the branch icon).</li>
+        <li>Click <b>Initialize Repository</b>.</li>
+        <li>Click the <b>+</b> next to each file marked with <b>U</b> to stage it.</li>
+        <li>Type a commit message like <code>Initial commit</code> in the box at the top left, then click <b>Commit</b>.</li>
+        <li>Click <b>Publish Branch</b>.</li>
+        <li>Sign in if prompted.</li>
+        <li>Type a name for your repository in the field at the top of VS Code.</li>
+        <li>Choose <b>Publish to GitHub public repository</b>.</li>
+      </ol>
+      <p>This video is a great overview of using Git and GitHub with VS Code, including branches.</p>
+      <a class="video" href="https://www.youtube.com/watch?v=i_23KUAEtUM" target="_blank" rel="noopener" aria-label="Watch video: Git and GitHub in VS Code"><img src="https://img.youtube.com/vi/i_23KUAEtUM/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <p class="watch"><a href="https://www.youtube.com/watch?v=i_23KUAEtUM" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>JDoodle or any browser-based editor</summary>
+    <div class="body">
+      <ol>
+        <li>For each file, copy all the code in the file.</li>
+        <li>On GitHub, open your repository.</li>
+        <li>Click <b>Add file</b> and choose <b>Create new file</b>.</li>
+        <li>Name it <code>main.py</code> (or whatever your file is called).</li>
+        <li>Paste your code into the editor.</li>
+        <li>Click <b>Commit changes…</b></li>
+        <li>Edit the commit message if you like, and click <b>Commit changes</b>.</li>
+        <li>Repeat for each file.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary>PyCharm</summary>
+    <div class="body">
+      <ol>
+        <li>Go to <b>VCS → Share Project on GitHub</b>.</li>
+        <li>Log into GitHub if prompted.</li>
+        <li>Fill in the repository name and click <b>Share</b>.</li>
+        <li>Check all your files and click <b>Add</b>.</li>
+        <li>Your project is now on GitHub.</li>
+      </ol>
+      <p>This video shows how to set up the initial connection and push changes to GitHub.</p>
+      <a class="video" href="https://www.youtube.com/watch?v=GzXvIe7ZNPs" target="_blank" rel="noopener" aria-label="Watch video: PyCharm and GitHub"><img src="https://img.youtube.com/vi/GzXvIe7ZNPs/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <p class="watch"><a href="https://www.youtube.com/watch?v=GzXvIe7ZNPs" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Command line</summary>
+    <div class="body">
+      <h4>Create a new GitHub repo</h4>
+      <ol>
+        <li>Click the <b>+</b> icon in the top right and choose <b>New repository</b>.</li>
+        <li>Set a <b>Repository name</b> (e.g. <code>Mad-Lib-Game</code> or <code>To-Do-List</code>).</li>
+        <li>Set it to <b>Public</b>.</li>
+        <li>Check <b>Add README</b> (see <a href="#readme">below</a> for what to put in it).</li>
+        <li>Click <b>Create repository</b>.</li>
+      </ol>
+      <h4>Git commands to connect, commit, and push</h4>
+      <ol>
+        <li>If it isn't installed yet, <a href="https://git-scm.com/">download and install Git</a>. Then run these commands in a terminal, replacing the text in quotes with your information.
+          <div class="code"><button class="copy">Copy</button><pre><code>git config --global user.name "Your Name"
+git config --global user.email "Your Email"
+git config --global init.defaultBranch main</code></pre></div>
+        </li>
+        <li>Go to the root folder of your project. On a Mac, right-click the folder and choose <b>New Terminal at Folder</b>. On Windows 11, right-click the folder and choose <b>Open in Terminal</b>.</li>
+        <li>Run the commands below to make your project a repo, add all files, make a first commit, connect your local repo to the GitHub repo, and push everything to GitHub. Change <code>yourusername</code> and <code>repo.git</code> to your information.
+          <div class="code"><button class="copy">Copy</button><pre><code>git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/yourusername/repo.git
+git push -u origin main</code></pre></div>
+        </li>
+        <li>Edit your files with any editor, then push the changes to GitHub:
+          <div class="code"><button class="copy">Copy</button><pre><code>git add .
+git commit -m "A message about what you changed"
+git push</code></pre></div>
+        </li>
+      </ol>
+      <p>This video shows how to make a new repo on GitHub, initialize a local repo, connect it to GitHub, stage and commit changes, and push them. Instead of <code>code .</code> as shown in the video (which opens VS Code), you can use <code>nano</code> or <code>notepad</code> to edit the README.md file.</p>
+      <a class="video" href="https://www.youtube.com/watch?v=tlu5e0TxSzo" target="_blank" rel="noopener" aria-label="Watch video: Git from the command line"><img src="https://img.youtube.com/vi/tlu5e0TxSzo/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></a>
+      <p class="watch"><a href="https://www.youtube.com/watch?v=tlu5e0TxSzo" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
+    </div>
+  </details>
+</section>
+
+<section id="live">
+  <h2>Make it live</h2>
+  <p>Give your classmates a link where they can try your program without downloading anything or installing libraries. Use <b>Option 1</b> if you can, since it also works on phones. If your program can't run that way, use <b>Option 2</b>.</p>
+
+  <h3>Option 1: Web page with PyScript <span class="tag">Computer or phone</span></h3>
+  <p>Turn your repo into a web page that runs your program. GitHub Pages hosts it for free, and PyScript runs your Python in the browser.</p>
+
+  <details>
+    <summary>PyScript instructions</summary>
+    <div class="body">
+      <ol>
+        <li>Name your program file <code>main.py</code> (or change <code>main.py</code> in <code>index.html</code> to your file's name).</li>
+        <li>Add these three files to your repo, in the same folder as <code>main.py</code>:
+          <ul>
+            <li><b><code>index.html</code></b>: copy it from the box below and change the title to your app's name.
+              <div class="code"><div class="label">index.html</div><button class="copy">Copy</button><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mad Lib&lt;/title&gt;
+  &lt;script src="./mini-coi.js" scope="./"&gt;&lt;/script&gt;
+  &lt;link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css"&gt;
+  &lt;script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script type="py" src="./main.py" config="./pyscript.toml" terminal worker&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+            </li>
+            <li><b><code>pyscript.toml</code></b>: copy it from the box below and list any libraries your program uses (leave it as is if none).
+              <div class="code"><div class="label">pyscript.toml</div><button class="copy">Copy</button><pre><code># List the libraries your program imports that aren't built into Python,
+# for example: packages = ["numpy", "pandas"]
+packages = []
+
+# If your program is split into more than one .py file, remove the # from
+# the next two lines and list each extra file, one per line.
+# [files]
+# "./helpers.py" = "./helpers.py"</code></pre></div>
+            </li>
+            <li><b><code>mini-coi.js</code></b>: open <a href="https://raw.githubusercontent.com/WebReflection/mini-coi/146a9216949eb8d281da5da959fcb3f4e34cdf2e/mini-coi.js">mini-coi.js</a>, select all, copy, and paste it into a new file named <code>mini-coi.js</code>. It lets <code>input()</code> work on GitHub Pages.</li>
+          </ul>
+        </li>
+        <li>Commit and push your changes (or upload the files).</li>
+        <li>On your repo's page on GitHub, click <b>Settings</b> (top), then <b>Pages</b> (left pane).</li>
+        <li>Under <b>Build and deployment</b>, set <b>Source</b> to <b>Deploy from a branch</b>, choose the <b>main</b> branch and the <b>/ (root)</b> folder, and click <b>Save</b>.</li>
+        <li>Wait a minute or two, then refresh the page. Your link appears at the top, like <code>https://yourname.github.io/your-repo/</code>.</li>
+        <li>Open the link and test your program. The first load takes several seconds while Python downloads.</li>
+        <li>Add the link to your submission, to your repo's <a href="#about">About section</a>, and near the top of your <a href="#readme">README</a>.</li>
+      </ol>
+      <div class="tip">To put it on your phone's home screen, open the link, then tap <b>Share → Add to Home Screen</b> (iPhone Safari) or <b>⋮ → Add to Home screen</b> (Android Chrome).</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>Things to try if PyScript doesn't work</summary>
+    <div class="body">
+      <ul>
+        <li><b>Blank page or error:</b> check that the file names in <code>index.html</code> match your files exactly (including capital letters) and that <code>mini-coi.js</code> is in the same folder. If it still doesn't load, reload the page once.</li>
+        <li><b>Library won't load:</b> only pure-Python libraries and ones PyScript has already built for the browser (like numpy and pandas) will work.</li>
+        <li><b>Some code won't work in a browser:</b> for example, reading or writing files on the user's computer, or running system commands.</li>
+        <li><b>Private repo:</b> free GitHub accounts can only use GitHub Pages with public repos.</li>
+      </ul>
+      <p>If you can't get PyScript working, use Option 2 instead.</p>
+    </div>
+  </details>
+
+  <h3>Option 2: GitHub Codespaces <span class="tag optional">If PyScript won't work</span></h3>
+  <details>
+    <summary>Codespaces instructions</summary>
+    <div class="body">
+      <p>If your program can't run in a browser with PyScript (for example, it uses a library PyScript can't load, reads or writes files, or runs system commands), or you can't get PyScript working, give your classmates a Codespaces link instead. It opens your repo in a full Python setup in their browser, installs your libraries, and starts your program, with no changes to your code. Reviewers need a free GitHub account, it takes about a minute to start, and it works best on a computer.</p>
+      <ol>
+        <li>If your program uses libraries that aren't built into Python, add a file named <code>requirements.txt</code> to your repo with one library name per line (for example, <code>colorama</code>).</li>
+        <li>On your repo's page on GitHub, click <b>Add file → Create new file</b>.</li>
+        <li>In the name box, type <code>.devcontainer/devcontainer.json</code>. When you type the <code>/</code>, GitHub makes <code>.devcontainer</code> a folder.</li>
+        <li>Copy the file below, paste it in, and click <b>Commit changes</b>. If your program file isn't named <code>main.py</code>, change <code>main.py</code> to your file's name.
+          <div class="code"><div class="label">devcontainer.json</div><button class="copy">Copy</button><pre><code>{
+  "name": "Python project",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+
+  // Install the project's libraries, if it lists any in requirements.txt
+  "postCreateCommand": "if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
+
+  // Start the program each time someone opens the codespace
+  "postAttachCommand": "python main.py",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}</code></pre></div>
+        </li>
+        <li>Your link is <code>https://codespaces.new/yourname/your-repo</code>, with your GitHub username and repo name. Open it, click <b>Create codespace</b>, and wait about a minute. Your program should start in the terminal at the bottom. If it doesn't, type <code>python main.py</code> in the terminal.</li>
+        <li>Put the link near the top of your README, like this:
+          <div class="code"><button class="copy">Copy</button><pre><code>[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/yourname/your-repo)</code></pre></div>
+        </li>
+        <li>When you're done testing, delete the codespace (on GitHub, go to <b>Your codespaces → ⋯ → Delete</b>) so it doesn't use up your free hours.</li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="note">
+    <strong>Programs that open a window</strong>, like tkinter, turtle, or pygame programs, can't run with PyScript, and setting them up in Codespaces adds too many steps for reviewers, who can more easily run them on their own computers. For these programs, or if neither option works, put <b>N/A</b> for the live site and explain how to run your program in your README, including any libraries to install (like <code>pip install pygame</code>).
+  </div>
+</section>
+
+<section id="about">
+  <h2>Edit the About section <span class="tag">Required</span></h2>
+  <p>Give your repo a short description and a link to your live site.</p>
+  <ol>
+    <li>Go to your repo's main page on GitHub and make sure you're signed in.</li>
+    <li>On the right side of the page, find the <b>About</b> box and click the gear icon next to it.</li>
+    <li>In the <b>Description</b> box, type a sentence or two about what your project does.</li>
+    <li>(Optional) If your project has a live site, paste its address in the <b>Website</b> box.</li>
+    <li>Click <b>Save changes</b>.</li>
+    <li>Refresh the page to check that the description now shows under About.</li>
+  </ol>
+  <div class="tip">You only see the gear icon on your own repo while signed in. On a narrow window or phone, the About box may sit below the file list instead of on the right.</div>
+</section>
+
+<section id="pin">
+  <h2>Pin your repo <span class="tag optional">Optional</span></h2>
+  <p>On your GitHub home page, click <b>Customize your pins</b> and select up to six pins.</p>
+</section>
+
+<section id="readme">
+  <h2>Write your README</h2>
+  <p>GitHub shows the <code>README.md</code> file on the repo's front page, so it's literally the first thing reviewers see. Make it clear and informative.</p>
+  <p>The <a href="https://dillinger.io/">Dillinger markdown sandbox</a> is handy for editing README.md files, which use Markdown. In VS Code, you can click your README.md file and then the preview icon (magnifying glass) to see how it will look.</p>
+
+  <details>
+    <summary>Edit in the browser</summary>
+    <div class="body">
+      <ol>
+        <li>In your repository, click <code>README.md</code>.</li>
+        <li>Click the pencil icon to edit.</li>
+        <li>Replace the default text with the Markdown below.</li>
+        <li>Use your own project name and description.</li>
+        <li>Click <b>Commit changes</b>.</li>
+        <li>After posting your demo and walkthrough videos on YouTube, update the links in README.md and commit again.</li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="code"><div class="label">README.md</div><button class="copy">Copy</button><pre><code># Mad Lib
+This program retrieves words from the user, fills the words into blanks in a story,
+then displays the complete story.
+
+**Try it live:** [Mad Lib](https://yourname.github.io/mad-lib/)
+
+---
+
+## Videos
+- [Code Demo](https://www.youtube.com/watch?v=...)
+- [Code Walkthrough](https://www.youtube.com/watch?v=...)</code></pre></div>
+
+  <h3>Libraries</h3>
+  <p>If your code needs extra libraries installed, say so in the README.</p>
+  <div class="code"><div class="label">README.md snippet</div><button class="copy">Copy</button><pre><code>## How to Run
+### In a terminal
+
+1. Go to the project root directory, and install the required wonderwords library.
+```
+pip install wonderwords
+```
+
+2. Run the program.
+```
+python main.py
+```
+
+### In Google Colab
+
+1. Run this in a code cell to install the required wonderwords library.
+```
+!pip install wonderwords
+```
+
+2. Paste the code in main.py into a code cell. After the previous code cell finishes, run this code cell.</code></pre></div>
+
+  <h3>Citations</h3>
+  <p>If you used code snippets, media, libraries, or tools, cite them in the README.</p>
+  <div class="code"><div class="label">README.md snippet</div><button class="copy">Copy</button><pre><code>## Citations
+This project uses the following libraries and assets.
+
+| Library / Asset | License Type | Usage |
+| :- | :- | :- |
+| [wonderwords](https://pypi.org/project/wonderwords/) | MIT | random word generation |
+| [matplotlib](https://matplotlib.org) | PSF (Python Software Foundation) | chart visualization |
+| [React Icons](https://github.com/react-icons/react-icons) | MIT | menu icons |
+| [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT | styling |
+| [Kranky Font](https://fonts.google.com/specimen/Kranky) | SIL Open Font, v1.1 | title font |
+| [Blue Network Background](https://unsplash.com/photos/a-blue-background-with-lines-and-dots-xuTJZ7uD7PI) | Unsplash License | page background |
+| [Mechanical Tech Clicks by Cpfcfan10](https://freesound.org/people/Cpfcfan10/) | CC BY 4.0 on Freesound | drone fly by sound |
+| [The Wonderful Wizard of Oz](https://www.gutenberg.org/ebooks/55) | Public Domain (1900) | mad lib story text |
+
+---
+
+## Tutorials, Documentation, and Code Referenced
+- [Madlibs Python Tutorial | Beginner Python Project](https://www.youtube.com/watch?v=GdBV4irqOd8) by Kylie Young
+- [DetectEmotion.ipynb](https://colab.research.google.com/drive/1tGR21dgbD-qwBe5BkRaiAKk425A_PCxs?usp=sharing) Colab Notebook by Tina Majchrzak
+- [RandomWords.ipynb](https://colab.research.google.com/drive/1MxwoFmeVLYgs-y4fB9UvEeBDyC56c_l9?usp=sharing) Colab Notebook by Tina Majchrzak</code></pre></div>
+</section>
+
+<section id="enhancements">
+  <h2>Optional enhancements</h2>
+  <ul>
+    <li>Include a screenshot or a short (30 seconds max) animated GIF of the app running. <a href="https://youtube.com/shorts/XJbrG3TBeh8">This video short</a> shows how.</li>
+    <li>Instead of a text link to your demo video, show it as a clickable thumbnail. It uses the thumbnail you set on YouTube, so pick a good one.
+      <div class="code"><button class="copy">Copy</button><pre><code>[![Watch the demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/hqdefault.jpg)](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)</code></pre></div>
+    </li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <h2>If you get stuck</h2>
+  <p>If you can't get your project posted on GitHub, submit a zip of it instead so your instructor and classmates still have access. Keep trying, though: getting the project onto GitHub is the point of this activity.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Adapted from a Lane Community College Python course assignment by Tina Majchrzak. Feel free to share and adapt it for your own classes.</p>
+</footer>
+
+<script>
+  // Click-to-play: on a hosted page (e.g. GitHub Pages) swap the thumbnail for an embedded player.
+  // Opened as a local file, YouTube refuses embeds, so the thumbnail just links to YouTube.
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    document.querySelectorAll('a.video').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = new URL(a.href).searchParams.get('v');
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = a.getAttribute('aria-label') || 'YouTube video';
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allowFullscreen = true;
+        var box = document.createElement('div');
+        box.className = 'video';
+        box.appendChild(f);
+        a.replaceWith(box);
+      });
+    });
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentElement.querySelector('pre').innerText;
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+      } else {
+        var r = document.createRange();
+        r.selectNodeContents(btn.parentElement.querySelector('pre'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+      }
+    });
+  });
+</script>
+</body>
+</html>
